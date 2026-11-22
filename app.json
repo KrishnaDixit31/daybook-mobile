@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "task-manager",
-    "slug": "task-manager",
+    "name": "daybook-mobile",
+    "slug": "daybook-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "taskmanager",
+    "scheme": "daybookmobile",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

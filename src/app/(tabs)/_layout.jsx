@@ -1,54 +1,71 @@
-import color from "@/theme/colors";
-import { Tabs } from "expo-router";
+import { withLayoutContext } from "expo-router";
+import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
+
 import {
   ChartNoAxesCombined,
   Home,
   Notebook,
   NotepadText,
 } from "lucide-react-native";
+
 import { FloatingTabBar } from "../../components/ui/FloatingTabBar";
+
+const { Navigator } = createMaterialTopTabNavigator();
+
+// Connect Material Top Tabs with Expo Router's file-based routing.
+const SwipeTabs = withLayoutContext(Navigator);
 
 const TabLayout = () => {
   return (
-    <Tabs
+    <SwipeTabs
+      tabBarPosition="bottom"
       tabBar={(props) => <FloatingTabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: color.accent,
-        tabBarInactiveTintColor: color.muted,
+        swipeEnabled: true,
+        animationEnabled: true,
+        lazy: true,
       }}
     >
-      <Tabs.Screen
+      <SwipeTabs.Screen
         name="index"
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => <Home size={28} color={color} />,
+          tabBarIcon: ({ color, size }) => <Home size={size} color={color} />,
         }}
       />
-      <Tabs.Screen
+
+      <SwipeTabs.Screen
         name="plan"
         options={{
           title: "Plan",
-          tabBarIcon: ({ color }) => <NotepadText size={28} color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="courses"
-        options={{
-          title: "Courses",
-          tabBarIcon: ({ color }) => <Notebook size={28} color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="report"
-        options={{
-          title: "Report",
-          tabBarIcon: ({ color }) => (
-            <ChartNoAxesCombined size={28} color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <NotepadText size={size} color={color} />
           ),
         }}
       />
-    </Tabs>
+
+      <SwipeTabs.Screen
+        name="courses"
+        options={{
+          title: "Courses",
+          tabBarIcon: ({ color, size }) => (
+            <Notebook size={size} color={color} />
+          ),
+        }}
+      />
+
+      <SwipeTabs.Screen
+        name="report"
+        options={{
+          title: "Report",
+          tabBarIcon: ({ color, size }) => (
+            <ChartNoAxesCombined size={size} color={color} />
+          ),
+        }}
+      />
+    </SwipeTabs>
   );
 };
+
 export default TabLayout;

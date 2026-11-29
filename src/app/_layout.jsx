@@ -13,11 +13,12 @@ import {
   JetBrainsMono_400Regular,
   JetBrainsMono_500Medium,
 } from "@expo-google-fonts/jetbrains-mono";
+import { NavigationBar } from "expo-navigation-bar";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { StatusBar } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View } from "react-native";
 import "../../global.css";
 
 SplashScreen.preventAutoHideAsync();
@@ -33,26 +34,22 @@ export default function RootLayout() {
     JetBrainsMono_400Regular,
     JetBrainsMono_500Medium,
   });
-
   useEffect(() => {
     if (loaded || error) SplashScreen.hideAsync();
   }, [loaded, error]);
 
   if (!loaded && !error) return null;
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <StatusBar
-        style="light"
-        animated
-        translucent
-        backgroundColor="transparent"
-      />
+    <View className="flex-1 bg-background">
+      <StatusBar style="light" animated />
+      <NavigationBar style="light" hidden={false} />
+
       <Stack
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: "#0F0E0C" },
         }}
       />
-    </SafeAreaView>
+    </View>
   );
 }

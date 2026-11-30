@@ -9,6 +9,7 @@ import {
 } from "lucide-react-native";
 
 import { FloatingTabBar } from "../../components/ui/FloatingTabBar";
+import colors from "../../theme/colors";
 
 const { Navigator } = createMaterialTopTabNavigator();
 
@@ -25,6 +26,7 @@ const TabLayout = () => {
         swipeEnabled: true,
         animationEnabled: true,
         lazy: true,
+        sceneStyle: { backgroundColor: colors.background },
       }}
     >
       <SwipeTabs.Screen

@@ -1,10 +1,29 @@
-import { Text } from "react-native";
+import { Bell, Plus } from "lucide-react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import FormattedDate from "../../components/ui/date";
+import colors from "../../theme/colors";
 
 const Index = () => {
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <Text className="font-sans text-xl text-ink">index</Text>
+    <SafeAreaView className="flex-1 bg-background px-3">
+      <FormattedDate></FormattedDate>
+      <View className="flex-row justify-between">
+        <View>
+          <Text className="font-serif text-[32px] text-ink ">Hello,</Text>
+          <Text className="font-serif text-[32px] text-accent -mt-2">
+            Krishna.
+          </Text>
+        </View>
+        <View className="flex-row justify-between gap-2">
+          <View className="bg-background w-12 h-12 justify-center items-center rounded-full border-2 border-line">
+            <Bell size={20} color={colors.ink} />
+          </View>
+          <View className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line">
+            <Plus size={20} color={colors.background} />
+          </View>
+        </View>
+      </View>
     </SafeAreaView>
   );
 };

@@ -1,16 +1,20 @@
 import colors from "@/theme/colors";
 import { Pressable, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const iconSize = 20;
 
 export function FloatingTabBar({ state, descriptors, navigation }) {
+  const insets = useSafeAreaInsets();
+
   return (
     <View
       style={{
         backgroundColor: colors.surface,
         borderColor: colors.line,
+        bottom: insets.bottom + 20,
       }}
-      className="absolute bottom-5 right-5 left-5 flex-row rounded-full items-center justify-around border px-3 py-2.5 shadow-lg"
+      className="absolute right-5 left-5 flex-row rounded-full items-center justify-around border px-3 py-2.5 shadow-lg"
     >
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;

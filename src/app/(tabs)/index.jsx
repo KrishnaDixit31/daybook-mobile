@@ -2,13 +2,14 @@ import { Bell, Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FormattedDate from "../../components/ui/date";
+import ProgressCard from "../../components/ui/ProgressCard";
 import colors from "../../theme/colors";
 
 const Index = () => {
   return (
     <SafeAreaView className="flex-1 bg-background px-3">
-      <FormattedDate></FormattedDate>
-      <View className="flex-row justify-between">
+      <FormattedDate />
+      <View className="flex-row justify-between mb-4">
         <View>
           <Text className="font-serif text-[32px] text-ink ">Hello,</Text>
           <Text className="font-serif text-[32px] text-accent -mt-2">
@@ -24,6 +25,7 @@ const Index = () => {
           </View>
         </View>
       </View>
+      <ProgressCard />
     </SafeAreaView>
   );
 };

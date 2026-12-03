@@ -10,7 +10,7 @@ export function FloatingTabBar({ state, descriptors, navigation }) {
   return (
     <View
       style={{
-        backgroundColor: colors.surface,
+        backgroundColor: colors["surface-2"],
         borderColor: colors.line,
         bottom: insets.bottom + 20,
       }}

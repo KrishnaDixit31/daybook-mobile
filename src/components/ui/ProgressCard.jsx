@@ -29,9 +29,9 @@ const ProgressCard = () => {
       </View>
       <View className="flex-1 flex-row items-center border-t border-line pt-3 gap-2">
         <StatsRow icon="Flame" text={"12 days"} subtext={"Streak"} />
-        <View className="h-full w-0.5 flex-shrink-0 bg-line" />
-        <StatsRow icon="BookOpen" text={"Day 4"} subtext={"1/4Lectures"} />
-        <View className="h-full w-0.5 flex-shrink-0 bg-line" />
+        <View className="h-full w-0.5 flex-shrink-0 bg-line mr-1" />
+        <StatsRow icon="BookOpen" text={"Day 4"} subtext={"1/4 Lectures"} />
+        <View className="h-full w-0.5 flex-shrink-0 bg-line mr-1" />
         <StatsRow icon="Clock" text={"1h 45m"} subtext={"Focus"} />
       </View>
     </View>

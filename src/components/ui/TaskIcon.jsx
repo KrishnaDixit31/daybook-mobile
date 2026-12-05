@@ -1,23 +1,27 @@
-import {
-  BookOpen,
-  Brain,
-  ChartNoAxesCombined,
-  Code,
-  FolderKanban,
-  LayoutDashboard,
-} from "lucide-react-native";
+import { TASK_ICONS } from "@/constants/taskIcons";
+import { View } from "react-native";
 
-const icons = {
-  Code,
-  LayoutDashboard,
-  BookOpen,
-  Brain,
-  ChartNoAxesCombined,
-  FolderKanban,
-};
+export default function TaskIcon({
+  name = "general",
+  size = 20,
+  containerSize = 38,
+}) {
+  const config = TASK_ICONS[name] || TASK_ICONS.general;
 
-export default function TaskIcon({ name, color, size = 20 }) {
-  const Icon = icons[name] || Code;
+  const { Icon, color, backgroundColor } = config;
 
-  return <Icon size={size} color={color} />;
+  return (
+    <View
+      style={{
+        width: containerSize,
+        height: containerSize,
+        borderRadius: containerSize / 3,
+        backgroundColor,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Icon size={size} color={color} />
+    </View>
+  );
 }

@@ -1,21 +1,31 @@
-import { Text, View } from "react-native";
+import { Check } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
 import colors from "../../theme/colors";
 import TaskIcon from "./TaskIcon";
 
 const TaskCard = ({ task }) => {
+  const [tick, setTick] = useState(false);
+
   return (
-    <View className="flex-row items-center bg-surface gap-3 pl-3 pr-2 py-3 border border-line rounded-[20px]">
-      
-      <TaskIcon name={task.icon} size={20} color={colors.accent} />
+    <View className="flex-row items-center bg-surface gap-3 px-3 py-3 border border-line rounded-[20px]">
+      <TaskIcon name={task.icon} />
 
       <View className="flex-col gap-0.5">
-        <Text className="text-ink text-base font-sans-medium">
+        <Text className="text-ink text-base font-sans-semibold">
           {task.title}
         </Text>
         <Text className="text-muted text-[11px] font-mono">
           {task.time} · {task.category}
         </Text>
       </View>
+
+      <Pressable
+        onPress={() => setTick((prev) => !prev)}
+        className={`ml-auto w-9 h-9 flex justify-center items-center rounded-full border-2 ${tick ? "border-transparent" : "border-line"}  ${tick ? "bg-accent" : "bg-transparent"}`}
+      >
+        <Check size={22} color={colors.line} />
+      </Pressable>
     </View>
   );
 };

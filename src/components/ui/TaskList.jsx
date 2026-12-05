@@ -1,16 +1,14 @@
 import { dummyTasks } from "@/data/dummyTasks";
-import { FlatList } from "react-native";
+import { View } from "react-native";
 import TaskCard from "./TaskCard";
 
 const TaskList = () => {
   return (
-    <FlatList
-      data={dummyTasks}
-      keyExtractor={(task) => task.id}
-      renderItem={({ item: task }) => <TaskCard key={task.id} task={task} />}
-      contentContainerStyle={{ gap: 8 }}
-      showsVerticalScrollIndicator={false}
-    />
+    <View style={{ gap: 8 }}>
+      {dummyTasks.map((task) => (
+        <TaskCard key={task.id} task={task} />
+      ))}
+    </View>
   );
 };
 

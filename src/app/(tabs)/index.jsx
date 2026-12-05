@@ -1,5 +1,5 @@
 import { Bell, Plus } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FormattedDate from "../../components/ui/date";
 import ProgressCard from "../../components/ui/ProgressCard";
@@ -9,33 +9,38 @@ import colors from "../../theme/colors";
 const Index = () => {
   return (
     <SafeAreaView className="flex-1 bg-background px-3">
-      <FormattedDate />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}
+      >
+        <FormattedDate />
 
-      <View className="flex-row justify-between mb-4">
-        <View>
-          <Text className="font-serif text-[32px] text-ink ">Hello,</Text>
-          <Text className="font-serif text-[32px] text-accent -mt-2">
-            Krishna.
-          </Text>
-        </View>
-        <View className="flex-row justify-between gap-2">
-          <View className="bg-background w-12 h-12 justify-center items-center rounded-full border border-line">
-            <Bell size={20} color={colors.ink} />
+        <View className="flex-row justify-between mb-4">
+          <View>
+            <Text className="font-serif text-[32px] text-ink ">Hello,</Text>
+            <Text className="font-serif text-[32px] text-accent -mt-2">
+              Krishna.
+            </Text>
           </View>
-          <View className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line">
-            <Plus size={20} color={colors.background} />
+          <View className="flex-row justify-between gap-2">
+            <View className="bg-background w-12 h-12 justify-center items-center rounded-full border border-line">
+              <Bell size={20} color={colors.ink} />
+            </View>
+            <View className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line">
+              <Plus size={20} color={colors.background} />
+            </View>
           </View>
         </View>
-      </View>
 
-      <ProgressCard />
+        <ProgressCard />
 
-      <View className="flex-row justify-between items-center px-1 my-3">
-        <Text className="text-ink text-xl font-serif">Today&apos;s Task</Text>
-        <Text className="text-muted text-sm font-sans">7 Total</Text>
-      </View>
+        <View className="flex-row justify-between items-center px-1 mt-3 mb-2">
+          <Text className="text-ink text-xl font-serif">Today&apos;s Task</Text>
+          <Text className="text-muted text-sm font-sans">7 Total</Text>
+        </View>
 
-      <TaskList />
+        <TaskList />
+      </ScrollView>
     </SafeAreaView>
   );
 };

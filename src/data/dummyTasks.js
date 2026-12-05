@@ -6,7 +6,7 @@ export const dummyTasks = [
     category: "Learning",
     tags: ["React Native", "Practice"],
     priority: "high",
-    icon: "Code",
+    icon: "code",
   },
   {
     id: "2",
@@ -15,7 +15,7 @@ export const dummyTasks = [
     category: "Development",
     tags: ["UI Design", "Expo"],
     priority: "high",
-    icon: "LayoutDashboard",
+    icon: "work",
   },
   {
     id: "3",
@@ -24,7 +24,7 @@ export const dummyTasks = [
     category: "Personal",
     tags: ["Reading", "Self Growth"],
     priority: "medium",
-    icon: "BookOpen",
+    icon: "reading",
   },
   {
     id: "4",
@@ -33,7 +33,7 @@ export const dummyTasks = [
     category: "Learning",
     tags: ["C++", "DSA"],
     priority: "high",
-    icon: "Brain",
+    icon: "learning",
   },
   {
     id: "5",
@@ -42,7 +42,7 @@ export const dummyTasks = [
     category: "Planning",
     tags: ["Daily Review"],
     priority: "low",
-    icon: "ChartNoAxesCombined",
+    icon: "planning",
   },
   {
     id: "6",
@@ -51,6 +51,6 @@ export const dummyTasks = [
     category: "Development",
     tags: ["Clean Code"],
     priority: "medium",
-    icon: "FolderKanban",
+    icon: "work",
   },
 ];

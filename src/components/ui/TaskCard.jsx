@@ -22,9 +22,9 @@ const TaskCard = ({ task }) => {
 
       <Pressable
         onPress={() => setTick((prev) => !prev)}
-        className={`ml-auto w-9 h-9 flex justify-center items-center rounded-full border-2 ${tick ? "border-transparent" : "border-line"}  ${tick ? "bg-accent" : "bg-transparent"}`}
+        className={`ml-auto w-8 h-8 flex justify-center items-center rounded-full border-2 ${tick ? "border-transparent" : "border-line"}  ${tick ? "bg-accent" : "bg-transparent"}`}
       >
-        <Check size={22} color={colors.line} />
+        <Check size={20} color={colors.line} />
       </Pressable>
     </View>
   );

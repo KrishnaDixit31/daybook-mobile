@@ -1,3 +1,4 @@
+import BottomBlur from "@/components/ui/BottomBlur";
 import { Bell, Plus } from "lucide-react-native";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -34,13 +35,15 @@ const Index = () => {
 
         <ProgressCard />
 
-        <View className="flex-row justify-between items-center px-1 mt-3 mb-2">
+        <View className="flex-row justify-between items-center px-1 mt-3 mb-5">
           <Text className="text-ink text-xl font-serif">Today&apos;s Task</Text>
           <Text className="text-muted text-sm font-sans">7 Total</Text>
         </View>
 
         <TaskList />
       </ScrollView>
+
+      <BottomBlur />
     </SafeAreaView>
   );
 };

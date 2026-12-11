@@ -14,7 +14,7 @@ const Index = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        <FormattedDate />
+        <FormattedDate variant="home" />
 
         <View className="flex-row justify-between mb-4">
           <View>

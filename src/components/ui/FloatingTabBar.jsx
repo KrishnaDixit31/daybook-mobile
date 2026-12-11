@@ -14,7 +14,7 @@ export function FloatingTabBar({ state, descriptors, navigation }) {
         borderColor: colors.line,
         bottom: insets.bottom + 20,
       }}
-      className="absolute right-5 left-5 flex-row rounded-full items-center justify-around border px-3 py-2.5 shadow-lg"
+      className="absolute right-5 left-5 flex-row rounded-full items-center justify-around border px-1.5 py-1.5 shadow-lg"
     >
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppState, Text } from "react-native";
 
-const FormattedDate = () => {
+const FormattedDate = ({ variant = "home" }) => {
   const [date, setDate] = useState(() => new Date());
 
   useEffect(() => {
@@ -11,7 +11,7 @@ const FormattedDate = () => {
       const now = new Date();
       setDate(now);
 
-      // Schedule next update at midnight
+      // Schedule next update at midnight.
       const nextMidnight = new Date(now);
       nextMidnight.setHours(24, 0, 0, 0);
 
@@ -33,22 +33,30 @@ const FormattedDate = () => {
     };
   }, []);
 
-  const weekday = date
-    .toLocaleDateString("en-US", { weekday: "long" })
-    .toUpperCase();
-
-  const day = date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-  });
-
-  const month = date
-    .toLocaleDateString("en-US", { month: "short" })
-    .toUpperCase();
-
-  const newdate = `${weekday} · ${day} ${month}`;
+  const formattedDate =
+    variant === "home"
+      ? `${date
+          .toLocaleDateString("en-US", {
+            weekday: "long",
+          })
+          .toUpperCase()} · ${date.toLocaleDateString("en-GB", {
+          day: "2-digit",
+        })} ${date
+          .toLocaleDateString("en-US", {
+            month: "short",
+          })
+          .toUpperCase()}`
+      : date
+          .toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+          })
+          .toUpperCase();
 
   return (
-    <Text className="font-mono-medium  text-sm text-muted mt-3">{newdate}</Text>
+    <Text className="font-mono-medium text-sm text-muted mt-3">
+      {formattedDate}
+    </Text>
   );
 };
 

@@ -1,19 +1,19 @@
-import { ScrollView } from "react-native";
+import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import DayTasksList from "../../features/planScreen/components/DayTasksList";
 import Header from "../../features/planScreen/components/header";
 import WeekCalendar from "../../features/planScreen/components/WeekCalendar";
 
 export default function Plan() {
   return (
     <SafeAreaView className="flex-1 bg-background px-3">
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100, gap: 14 }}
-      >
+      <View className="flex-1 gap-3.5">
         <Header />
 
         <WeekCalendar />
-      </ScrollView>
+
+        <DayTasksList />
+      </View>
     </SafeAreaView>
   );
 }

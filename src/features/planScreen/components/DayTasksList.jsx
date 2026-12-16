@@ -9,7 +9,8 @@ const DayTasksList = () => {
       data={dummyTasks}
       keyExtractor={(t) => t.id}
       renderItem={({ item }) => <DayTaskCard task={item} />}
-      contentContainerStyle={{ paddingBottom: 100, gap: 8 }}
+      contentContainerStyle={{ paddingBottom: 96, gap: 8 }}
+      showsVerticalScrollIndicator={false}
     />
   );
 };

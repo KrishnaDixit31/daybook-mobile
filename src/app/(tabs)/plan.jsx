@@ -1,3 +1,4 @@
+import BottomBlur from "@/components/ui/BottomBlur";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import DayTasksList from "../../features/planScreen/components/DayTasksList";
@@ -14,6 +15,7 @@ export default function Plan() {
 
         <DayTasksList />
       </View>
+      <BottomBlur />
     </SafeAreaView>
   );
 }

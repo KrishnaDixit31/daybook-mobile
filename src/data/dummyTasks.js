@@ -7,7 +7,7 @@ export const dummyTasks = [
     tags: ["React Native", "Practice"],
     priority: "high",
     icon: "code",
-    completed: false,
+    completed: true,
   },
   {
     id: "2",
@@ -27,7 +27,7 @@ export const dummyTasks = [
     tags: ["Reading", "Self Growth"],
     priority: "medium",
     icon: "reading",
-    completed: false,
+    completed: true,
   },
   {
     id: "4",
@@ -51,7 +51,7 @@ export const dummyTasks = [
   },
   {
     id: "6",
-    title: "Organize project files",
+    title: "Organize project files Organize project files",
     time: "00:45",
     category: "Development",
     tags: ["Clean Code"],

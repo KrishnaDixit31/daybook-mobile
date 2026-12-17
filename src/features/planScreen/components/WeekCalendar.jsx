@@ -1,44 +1,6 @@
-import { getWeekDates } from "@/utils/dateUtils";
-import { useEffect, useState } from "react";
-import { AppState, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-const WeekCalendar = () => {
-  const [today, setToday] = useState(new Date());
-  const [selectedDate, setSelectedDate] = useState(new Date());
-
-  // Refresh date at midnight and when app becomes active.
-  useEffect(() => {
-    let timeout;
-
-    const updateDate = () => {
-      const now = new Date();
-
-      setToday(now);
-      setSelectedDate(now);
-
-      const nextMidnight = new Date(now);
-      nextMidnight.setHours(24, 0, 0, 0);
-
-      timeout = setTimeout(updateDate, nextMidnight.getTime() - now.getTime());
-    };
-
-    updateDate();
-
-    const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "active") {
-        clearTimeout(timeout);
-        updateDate();
-      }
-    });
-
-    return () => {
-      clearTimeout(timeout);
-      subscription.remove();
-    };
-  }, []);
-
-  const weekDates = getWeekDates(today);
-
+const WeekCalendar = ({ weekDates, today, selectedDate, onSelectDate }) => {
   const isSameDate = (date1, date2) =>
     date1.toDateString() === date2.toDateString();
 
@@ -56,10 +18,10 @@ const WeekCalendar = () => {
           return (
             <Pressable
               key={date.toISOString()}
-              onPress={() => setSelectedDate(date)}
+              onPress={() => onSelectDate(date)}
               className={`flex-1 h-20 justify-center items-center gap-1.5 border rounded-[18px] ${
                 selected ? "bg-accent" : "bg-surface"
-              } ${isToday ? "border-accent" : "border-line "}`}
+              } ${isToday ? "border-accent" : "border-line"}`}
             >
               <Text
                 className={`font-mono-medium text-xs ${
@@ -87,11 +49,10 @@ const WeekCalendar = () => {
             weekday: "long",
           })}, ${selectedDate.getDate()} ${selectedDate.toLocaleDateString(
             "en-US",
-            {
-              month: "short",
-            },
+            { month: "short" },
           )}`}
         </Text>
+
         <Text className="text-muted text-sm font-sans-medium tracking-wide">
           4/7 left
         </Text>

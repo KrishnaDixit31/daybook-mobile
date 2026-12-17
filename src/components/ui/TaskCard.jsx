@@ -5,7 +5,7 @@ import colors from "../../theme/colors";
 import TaskIcon from "./TaskIcon";
 
 const TaskCard = ({ task }) => {
-  const [tick, setTick] = useState(false);
+  const [tick, setTick] = useState(task.completed);
 
   return (
     <View className="flex-row items-center bg-surface gap-3 px-3 py-3 border border-line rounded-[20px]">

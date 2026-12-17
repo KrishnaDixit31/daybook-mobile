@@ -30,7 +30,7 @@ const TaskList = () => {
   };
 
   sortedTasks.forEach((task) => {
-    if (task.completed) return;
+    // if (task.completed) return;
 
     const hour = Number(task.time.split(":")[0]);
 

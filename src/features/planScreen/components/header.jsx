@@ -1,9 +1,18 @@
 import FormattedDate from "@/components/ui/date";
 import colors from "@/theme/colors";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-const Header = () => {
+const Header = ({ weekStart, onChangeWeek }) => {
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekEnd.getDate() + 6);
+
+  const formatDate = (date) =>
+    date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+    });
+
   return (
     <View className="flex-row items-end justify-between">
       <View className="gap-1">
@@ -11,13 +20,23 @@ const Header = () => {
         <Text className="text-ink text-4xl font-serif">Plan</Text>
       </View>
       <View className="flex-row items-center p-1.5 gap-1 bg-surface border rounded-full border-line">
-        <View className="w-8 h-8 justify-center items-center">
+        <Pressable
+          onPress={() => onChangeWeek(-1)}
+          className="w-8 h-8 justify-center items-center"
+        >
           <ChevronLeft size={18} color={colors.ink} />
-        </View>
-        <Text className="font-mono-medium  text-sm text-muted">23-29 dec</Text>
-        <View className="w-8 h-8justify-center items-center">
+        </Pressable>
+
+        <Text className="font-mono-medium text-sm text-muted">
+          {formatDate(weekStart)} – {formatDate(weekEnd)}
+        </Text>
+
+        <Pressable
+          onPress={() => onChangeWeek(1)}
+          className="w-8 h-8 justify-center items-center"
+        >
           <ChevronRight size={18} color={colors.ink} />
-        </View>
+        </Pressable>
       </View>
     </View>
   );

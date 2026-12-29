@@ -49,7 +49,11 @@ export default function RootLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: "#0F0E0C" },
         }}
-      />
+      >
+        <Stack.Screen name="(tabs)" />
+
+        <Stack.Screen name="task/create" options={{ presentation: "card" }} />
+      </Stack>
     </View>
   );
 }

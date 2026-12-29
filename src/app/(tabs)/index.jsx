@@ -1,6 +1,7 @@
 import BottomBlur from "@/components/ui/BottomBlur";
+import { useRouter } from "expo-router";
 import { Bell, Plus } from "lucide-react-native";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FormattedDate from "../../components/ui/date";
 import ProgressCard from "../../components/ui/ProgressCard";
@@ -8,6 +9,8 @@ import TaskList from "../../components/ui/TaskList";
 import colors from "../../theme/colors";
 
 const Index = () => {
+  const router = useRouter();
+
   return (
     <SafeAreaView className="flex-1 bg-background px-3">
       <ScrollView
@@ -27,9 +30,14 @@ const Index = () => {
             <View className="bg-background w-12 h-12 justify-center items-center rounded-full border border-line">
               <Bell size={20} color={colors.ink} />
             </View>
-            <View className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line">
+            <Pressable
+              onPress={() => {
+                router.push("/task/create");
+              }}
+              className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line"
+            >
               <Plus size={20} color={colors.background} />
-            </View>
+            </Pressable>
           </View>
         </View>
 

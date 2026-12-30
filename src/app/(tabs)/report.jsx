@@ -1,6 +1,7 @@
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { activityData } from "../../../NOTES.md/Dummyactivitydata";
+import BottomBlur from "../../components/ui/BottomBlur";
 import Header from "../../features/reportScreen/components/header";
 import MonthlyActivityCalendar from "../../features/reportScreen/components/MonthlyActivityCalendar";
 import TodayProgressCard from "../../features/reportScreen/components/TodayProgressCard";
@@ -25,6 +26,7 @@ export default function Report() {
           <MonthlyActivityCalendar activityData={activityData} />
         </View>
       </ScrollView>
+      <BottomBlur />
     </SafeAreaView>
   );
 }

@@ -1,3 +1,4 @@
+import { TASK_CATEGORIES } from "@/constants/taskCategories";
 import { TASK_ICONS } from "@/constants/taskIcons";
 import colors from "@/theme/colors";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -13,21 +14,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-
-const categories = [
-  { name: "General", icon: "general" },
-  { name: "Development", icon: "code" },
-  { name: "Learning", icon: "learning" },
-  { name: "Reading", icon: "reading" },
-  { name: "Work", icon: "work" },
-  { name: "Fitness", icon: "fitness" },
-  { name: "Health", icon: "health" },
-  { name: "Meeting", icon: "meeting" },
-  { name: "Personal", icon: "personal" },
-  { name: "Shopping", icon: "shopping" },
-  { name: "Planning", icon: "planning" },
-  { name: "Goal", icon: "goal" },
-];
 
 // Format date as YYYY-MM-DD
 const getDateKey = (date) => {
@@ -54,7 +40,7 @@ const AddTask = () => {
     return initialTime;
   });
 
-  const [selectedCategory, setSelectedCategory] = useState("Learning");
+  const [selectedCategory, setSelectedCategory] = useState("General");
 
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
@@ -93,7 +79,9 @@ const AddTask = () => {
     });
 
   // Get selected category information
-  const selected = categories.find((item) => item.name === selectedCategory);
+  const selected = TASK_CATEGORIES.find(
+    (item) => item.name === selectedCategory,
+  );
 
   // Create task
   const handleCreateTask = () => {
@@ -161,7 +149,7 @@ const AddTask = () => {
         {/* Task Title */}
         <View className="gap-3 -mt-3">
           <Text className="text-ink text-4xl font-serif">
-            What&apos;s the <Text className="text-accent italic">plan</Text>?
+            What&apos;s the <Text className="text-accent italic">task</Text>?
           </Text>
 
           <View className="flex-row items-center bg-surface border border-accent rounded-2xl px-4">
@@ -181,7 +169,7 @@ const AddTask = () => {
           <Text className="text-muted text-sm">Category</Text>
 
           <View className="flex-row flex-wrap gap-2">
-            {categories.map((category) => {
+            {TASK_CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category.name;
               const iconData = TASK_ICONS[category.icon];
 
@@ -308,7 +296,7 @@ const AddTask = () => {
           onPress={handleCreateTask}
           disabled={!title.trim()}
           className={`flex-row items-center justify-center gap-3 rounded-full py-5 ${
-            title.trim() ? "bg-accent" : "bg-surface"
+            title.trim() ? "bg-accent" : "bg-accent/40"
           }`}
         >
           <Check

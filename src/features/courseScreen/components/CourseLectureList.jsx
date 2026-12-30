@@ -65,7 +65,7 @@ const CourseLectureList = ({ course }) => {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         gap: 10,
-        paddingBottom: 325,
+        paddingBottom: 365,
       }}
     />
   );

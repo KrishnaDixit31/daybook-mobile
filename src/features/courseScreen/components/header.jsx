@@ -1,5 +1,6 @@
+import { router } from "expo-router";
 import { Plus } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import colors from "../../../theme/colors";
 
 const Header = () => {
@@ -13,9 +14,12 @@ const Header = () => {
           My <Text className="text-accent">courses</Text>
         </Text>
       </View>
-      <View className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line">
+      <Pressable
+        onPress={() => router.push("/course/create")}
+        className="bg-accent w-12 h-12 justify-center items-center rounded-full border border-line"
+      >
         <Plus size={20} color={colors.background} />
-      </View>
+      </Pressable>
     </View>
   );
 };

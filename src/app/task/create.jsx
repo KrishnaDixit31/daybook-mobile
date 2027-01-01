@@ -14,6 +14,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { addTask } from "../../database/taskQueries";
 
 // Format date as YYYY-MM-DD
 const getDateKey = (date) => {
@@ -83,36 +84,45 @@ const AddTask = () => {
     (item) => item.name === selectedCategory,
   );
 
-  // Create task
-  const handleCreateTask = () => {
+  const handleCreateTask = async () => {
     if (!title.trim()) {
       return;
     }
 
-    const newTask = {
-      id: Date.now().toString(),
-      title: title.trim(),
-      time: `${String(time.getHours()).padStart(2, "0")}:${String(time.getMinutes()).padStart(2, "0")}`,
-      scheduledDate: getDateKey(date),
-      category: selectedCategory,
-      icon: selected.icon,
-      completed: false,
-    };
+    try {
+      // Format time as HH:MM
+      const formattedTime = `${String(time.getHours()).padStart(2, "0")}:${String(time.getMinutes()).padStart(2, "0")}`;
 
-    console.log("New Task:", newTask);
+      // Get scheduled date
+      const formattedDate = getDateKey(date);
 
-    // Save task in SQLite
+      // Save task in SQLite
+      await addTask(
+        title.trim(),
+        formattedTime,
+        formattedDate,
+        selectedCategory,
+        selected.icon,
+        0,
+        null,
+      );
 
-    setTitle("");
-    setDate(today);
-    setTime(() => {
-      const resetTime = new Date();
-      resetTime.setHours(19, 0, 0, 0);
-      return resetTime;
-    });
-    setSelectedCategory("Learning");
-    setShowDatePicker(false);
-    setShowTimePicker(false);
+      // Reset form
+      setTitle("");
+      setDate(today);
+
+      setTime(() => {
+        const resetTime = new Date();
+        resetTime.setHours(19, 0, 0, 0);
+        return resetTime;
+      });
+
+      setSelectedCategory("Learning");
+      setShowDatePicker(false);
+      setShowTimePicker(false);
+    } catch (error) {
+      console.log("Create Task Error:", error);
+    }
   };
 
   return (

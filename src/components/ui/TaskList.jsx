@@ -1,10 +1,23 @@
-import { dummyTasks } from "@/data/dummyTasks";
-import { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
+import { getTodayTasks } from "../../database/taskQueries";
 import TaskCard from "./TaskCard";
 
 const TaskList = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [tasks, setTasks] = useState([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const fetchTasks = async () => {
+        const data = await getTodayTasks();
+        setTasks(data);
+      };
+
+      fetchTasks();
+    }, []),
+  );
 
   // Update current time every minute.
   useEffect(() => {
@@ -18,9 +31,15 @@ const TaskList = () => {
   const currentHour = currentTime.getHours();
 
   // Sort tasks by time.
-  const sortedTasks = [...dummyTasks].sort((a, b) =>
-    a.time.localeCompare(b.time),
-  );
+  const sortedTasks = [...tasks].sort((a, b) => a.time.localeCompare(b.time));
+
+  const handleCompletionChange = (taskId, completed) => {
+    setTasks((previousTasks) =>
+      previousTasks.map((task) =>
+        task.id === taskId ? { ...task, completed: completed ? 1 : 0 } : task,
+      ),
+    );
+  };
 
   const groups = {
     Currently: [],
@@ -66,7 +85,11 @@ const TaskList = () => {
 
             <View className="gap-2">
               {tasks.map((task) => (
-                <TaskCard key={task.id} task={task} />
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  onCompletionChange={handleCompletionChange}
+                />
               ))}
             </View>
           </View>

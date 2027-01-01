@@ -17,9 +17,10 @@ import { NavigationBar } from "expo-navigation-bar";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import "../../global.css";
+import { initDatabase } from "../database/schema";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -34,11 +35,26 @@ export default function RootLayout() {
     JetBrainsMono_400Regular,
     JetBrainsMono_500Medium,
   });
+  const [dbReady, setDbReady] = useState(false);
+
+  useEffect(() => {
+    const setupDatabase = async () => {
+      try {
+        await initDatabase();
+        setDbReady(true);
+      } catch (error) {
+        console.log("Database Initialization Error:", error);
+      }
+    };
+
+    setupDatabase();
+  }, []);
+
   useEffect(() => {
     if (loaded || error) SplashScreen.hideAsync();
   }, [loaded, error]);
 
-  if (!loaded && !error) return null;
+  if ((!loaded && !error) || !dbReady) return null;
   return (
     <View className="flex-1 bg-background">
       <StatusBar style="light" animated />

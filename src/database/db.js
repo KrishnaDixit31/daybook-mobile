@@ -1,5 +1,5 @@
 import * as SQLite from "expo-sqlite";
 
-const db = SQLite.openDatabaseAsync("daybook.bd");
+const dbPromise = SQLite.openDatabaseAsync("daybook.bd");
 
-export default db;
+export default dbPromise;

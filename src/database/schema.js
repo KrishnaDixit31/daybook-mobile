@@ -1,6 +1,7 @@
-import db from "./db";
+import dbPromise from "./db";
 
 export const initDatabase = async () => {
+  const db = await dbPromise;
   await db.execAsync("PRAGMA foreign_keys = ON;");
 
   await db.execAsync(`

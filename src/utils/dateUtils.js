@@ -1,3 +1,29 @@
+export const formatTaskTime = (time) => {
+  if (typeof time !== "string") {
+    return "";
+  }
+
+  const match = /^(\d{1,2}):(\d{1,2})$/.exec(time);
+  if (!match) {
+    return time;
+  }
+
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours > 23 || minutes > 59) {
+    return time;
+  }
+
+  const value = new Date();
+  value.setHours(hours, minutes, 0, 0);
+
+  return value.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
 export const getWeekDates = (date = new Date()) => {
   // Copy the date so the original date is not modified.
   const startDate = new Date(date);

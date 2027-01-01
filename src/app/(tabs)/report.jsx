@@ -1,12 +1,30 @@
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { activityData } from "../../../NOTES.md/Dummyactivitydata";
 import BottomBlur from "../../components/ui/BottomBlur";
+import { getDailyActivity } from "../../database/taskQueries";
 import Header from "../../features/reportScreen/components/header";
 import MonthlyActivityCalendar from "../../features/reportScreen/components/MonthlyActivityCalendar";
 import TodayProgressCard from "../../features/reportScreen/components/TodayProgressCard";
 
 export default function Report() {
+  const [activityData, setActivityData] = useState({});
+
+  useFocusEffect(
+    useCallback(() => {
+      const fetchActivity = async () => {
+        try {
+          const data = await getDailyActivity();
+          setActivityData(data);
+        } catch (error) {
+          console.log("Fetch Activity Error:", error);
+        }
+      };
+
+      fetchActivity();
+    }, []),
+  );
   return (
     <SafeAreaView className="flex-1 bg-background px-3">
       <ScrollView
